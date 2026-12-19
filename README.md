@@ -48,6 +48,8 @@ Get-FileHash .\AudioSwitch.exe -Algorithm SHA256
 
 ## 설정과 호환성
 
+[개인정보 처리방침](PRIVACY.md)
+
 장치 ID와 이름은 `%LOCALAPPDATA%\AudioSwitch\devices.txt`에, 단축키는 같은 폴더의 `shortcut.txt`에 저장합니다. 사용자 설정이 없으면 실행 파일 옆의 기존 `devices.txt`도 읽습니다.
 
 기본 출력 전환에 Windows의 비공개 `IPolicyConfig` 인터페이스를 사용합니다. Windows 업데이트나 오디오 드라이버에 따라 동작이 달라질 수 있습니다.
