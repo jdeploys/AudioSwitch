@@ -63,6 +63,7 @@ static class Regression {
             saved.Remove(2);
             Check(new OutputSettings(audio, path, legacy).Count == 2, "remove persists");
             UiTests.Run(dir);
+            StoreScreenshots.Run(dir);
             return 0;
         } catch (Exception ex) {
             Console.Error.WriteLine(ex);
