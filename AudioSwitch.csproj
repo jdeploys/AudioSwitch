@@ -1,0 +1,31 @@
+<Project ToolsVersion="Current" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Release</Configuration>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <AssemblyName>AudioSwitch</AssemblyName>
+    <OutputType>WinExe</OutputType>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <PlatformTarget>x64</PlatformTarget>
+    <Optimize>true</Optimize>
+    <Deterministic>true</Deterministic>
+    <CodePage>65001</CodePage>
+    <LangVersion>7.3</LangVersion>
+    <RootNamespace>AudioSwitch</RootNamespace>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Tests'">
+    <OutputType>Exe</OutputType>
+    <StartupObject>Regression</StartupObject>
+    <AssemblyName>Regression</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System;System.Core;System.Drawing;System.Windows.Forms;System.Xaml;System.Xml"/>
+    <Reference Include="WindowsBase;PresentationCore;PresentationFramework;WindowsFormsIntegration">
+      <HintPath Condition="Exists('$(FrameworkPathOverride)\WPF\WindowsBase.dll')">$(FrameworkPathOverride)\WPF\%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Compile Include="*.cs;Interop\*.cs;Services\*.cs;Views\*.cs;Models\*.cs"/>
+    <Compile Include="Tests\*.cs" Condition="'$(Configuration)' == 'Tests'"/>
+    <Page Include="Views\*.xaml;Resources\*.xaml"/>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
+</Project>

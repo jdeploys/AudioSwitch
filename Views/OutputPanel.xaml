@@ -1,0 +1,38 @@
+<Window x:Class="OutputPanel" x:ClassModifier="internal" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AudioSwitch · 소리 출력" Width="388" Height="342"
+        WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True"
+        Background="Transparent" ShowInTaskbar="False" Topmost="True"
+        FontFamily="Segoe UI, Noto Sans KR, Malgun Gothic" Foreground="#FFFFFF"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <ResourceDictionary Source="DeviceCard.xaml"/>
+  </Window.Resources>
+  <Border CornerRadius="12" BorderBrush="#36363C" BorderThickness="1" Background="{StaticResource Canvas}" Padding="16,14">
+    <Grid>
+    <StackPanel Name="HomePage">
+      <DockPanel Height="34" Margin="4,0,0,14">
+        <Button Name="ClosePanel" Style="{StaticResource IconButton}" Content="{StaticResource CloseIcon}" DockPanel.Dock="Right" ToolTip="닫기" AutomationProperties.Name="닫기"/>
+        <Button Name="AddDevice" Style="{StaticResource IconButton}" Content="{StaticResource AddIcon}" DockPanel.Dock="Right" ToolTip="출력 장치 추가" AutomationProperties.Name="출력 장치 추가"/>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <Path Stroke="#C5C5CC" StrokeThickness="3.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                VerticalAlignment="Center" Data="M2,10 L2,15 M8,5 L8,20 M14,2 L14,23 M20,8 L20,17 M26,11 L26,14"/>
+          <TextBlock Margin="10,0,0,0" FontFamily="Segoe UI" FontSize="18" FontWeight="Bold"
+                     Foreground="#E6E6EA" VerticalAlignment="Center" Text="AudioSwitch"/>
+        </StackPanel>
+      </DockPanel>
+      <ScrollViewer Name="CardScroll" Height="226" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Name="Cards"/>
+      </ScrollViewer>
+      <Button Name="EditShortcut" Height="34" Margin="0,9,0,0" HorizontalContentAlignment="Stretch" ToolTip="전환 단축키 변경">
+        <DockPanel Margin="7,0" TextBlock.Foreground="#B8B8C1" TextBlock.FontSize="12">
+          <Path DockPanel.Dock="Right" Style="{StaticResource IconPath}" Data="{StaticResource EditIcon}" Margin="9,0,0,0"/>
+          <TextBlock Name="Keys" DockPanel.Dock="Right" FontFamily="Segoe UI Semibold"/>
+          <TextBlock Name="Hint" Text="전환 단축키"/>
+        </DockPanel>
+      </Button>
+    </StackPanel>
+    <ContentControl Name="Page" Visibility="Collapsed" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+    </Grid>
+  </Border>
+</Window>
